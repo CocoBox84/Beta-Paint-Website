@@ -2,7 +2,7 @@
 <html>
 
   <head>
-    <title>xPaint.CocoInk.ink</title>
+    <title>Forum Post - Paint.CocoInk.ink</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/x-icon" href="/xPaint.ico">
     <link href="/CSS/homepage.css" rel="stylesheet">
@@ -151,7 +151,7 @@
       <div id="header">
         <header class="header">
           <!--<button onclick="cocoSound();">Test</button>-->
-          <a href="index.html" style="margin-right: 5px !important;"><img id="Coco" src="xPaint Logo.png" onmouseover="const audio = new Audio(`/Coco.wav`); audio.play()"></a>
+          <a href="index.html" style="margin-right: 5px !important;"><img id="Coco" src="Paint Logo.png" onmouseover="const audio = new Audio(`/Coco.wav`); audio.play()"></a>
 
           <div class="left-header">
             <div></div>
@@ -171,37 +171,17 @@
         </div>
 
         <div class="user-box-head">
-          <img height="50px" src="xPaint Logo.png">
-          <p style="color: black; float: right;">Welcome to the Coco xPaint Website! <a href="//www.cocoink.ink/">Go to the Coco website.</a></p>
+          <img height="50px" src="Paint Logo.png">
+          <p style="color: black; float: right;">Welcome to the Coco Paint Website! <a href="//www.cocoink.ink/">Go to the Coco website.</a></p>
         </div>
         <div id="intro" class="info-box">
-          <p>Homepage music:</p>
-          <p>
-            Ambler Kevin MacLeod (incompetech.com)
-            Licensed under Creative Commons: By Attribution 3.0 License
-            http://creativecommons.org/licenses/by/3.0/</p>
-          <div class="big-box">
-            <div class="big-box-header">
-              <img class="Coco-logo" src="xPaint Logo.png">
-            </div>
-            <!----<dialog>Hello</dialog>-->
-            <p>What is a Coco xPaint? xPaint is a project being developed by us. (Me and God really.)
-              It will hopefully become a special tool: An animator, a code editor,
-              a Paint editor, a video editor, and a text editor. It uses the PaintPower engine
-              written in C#, you can find it here: <a href="PaintPower.html"></a>
-            </p>
-          </div>
+          <h3 id="title"></h3>
+          <p id="content"></p>
         </div>
 
-        <footer class="box-product">
-          <div id="footer-content">
-            <p>Coco.ink © 2025 Coco Ink Software. All rights reserved.</p>
-          </div>
-          <h4>
-            Want to know more about me? <a href="/faq">FactsAndQuestions</a>.
-            You can also see my <a href="/family">family</a>.
-          </h4>
-        </footer>
+        <div class="big-box">
+          <h4>Comments</h4>
+        </div>
 
       </div>
 
@@ -269,6 +249,18 @@
       <script src="SubdomainForeignConnection.js"></script>
       <script src="xPaintConnection.js"></script>
       <script src="Subdomain.js"></script>
+      <script src="/JS/projects.js"></script>
+      <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+          const postRaw = await getPostById(Number(new URLSearchParams(window.location.search).get("id")));
+		  const post = postRaw.post;
+
+		  console.log(postRaw);
+
+          document.getElementById("title").innerHTML = post.title;
+          document.getElementById("content").innerHTML = `<a href="/user.html?username=${post.author}">${post.author}</a> - ${post.content}`;
+        });
+      </script>
   </body>
 
 </html>

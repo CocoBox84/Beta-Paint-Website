@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <title>Contribute - xPaint.CocoInk.ink</title>
+  <title>Paint.CocoInk.ink - User</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="Coco Icon/Old Coco Icon.ico">
   <link href="CSS/homepage.css" rel="stylesheet">
@@ -19,6 +19,16 @@
       /*height: 3000px;*/
       width: 100%;
       /*max-width: 1200px;*/
+    }
+
+    #webpage {
+      position: absolute;
+      margin-top: 50px;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
     }
 
     .products {
@@ -114,7 +124,7 @@
     <div id="header">
       <header class="header" style="display: grid !important;">
         <!--<button onclick="cocoSound();">Test</button>-->
-        <a href="index.html" style="margin-right: 5px !important;"><img id="Coco" src="xPaint Logo.png" onmouseover="const audio = new Audio(`/Coco.wav`); audio.play()"></a>
+        <a href="index.html" style="margin-right: 5px !important;"><img id="Coco" src="Paint Logo.png" onmouseover="const audio = new Audio(`/Coco.wav`); audio.play()"></a>
 
         <div class="left-header">
           <div></div>
@@ -171,14 +181,68 @@
       </div>
 
       <div id="intro" class="info-box">
-        <img class="Coco-logo" src="xPaint Logo.png">
-        <p class="Welcome-text">Contributors Page</p>
-        <p>I'm tired, I'll make a real page tomorrow. Contribute to the project <a href="//github.com/CocoBox84/PaintPower-Engine/">here</a>.</p>
+        <div style="display: block;">
+          <p class="Welcome-text-left username" style="float: none;"></p>
+        </div>
+        <div id="user-details" class="big-box">
+          <a class="username-link" href="//www.cocoink.ink/">
+            <h2>View user on the Coco Website</h2>
+          </a>
+          <div class="big-box-header">
+          </div>
+        </div>
+        <script>
+          document.addEventListener("DOMContentLoaded", async () => {
+            const user = await fetchJsonData(`${CocoUrl}/api/users/${new URLSearchParams(window.location.search).get("username")}/`);
+            const usernamediv = document.querySelector('.username');
+            const username_input = document.querySelector('.username-link');
+
+            const userDetailsDiv = document.getElementById('user-details');
+            const userDetailsHeader = userDetailsDiv.querySelector('.big-box-header');
+
+            userDetailsDiv.style.display = "none";
+
+            console.log(user);
+
+            const username = user?.user?.username;
+
+            if (!new URLSearchParams(window.location.search).get("username")) {
+              username_input.innerHTML = null;
+              usernamediv.innerHTML = "No user...";
+            } else if (!user?.user) {
+              usernamediv.innerHTML = "No user found!";
+              username_input.innerHTML = null;
+            } else {
+              userDetailsDiv.style.display = "block";
+              username_input.href = `${CocoUrl}/users/${username}/`;
+              console.log(user?.user?.followers);
+              console.log(user?.user);
+
+              let followers = "";
+              user.followers.forEach(follower => {
+                followers += `<li><a href="/user.html?username=${follower.username}">${follower.username}</a></li>`
+              });
+              let following = "";
+              user.following.forEach(follow => {
+                following += `<li><a href="/user.html?username=${follow.username}">${follow.username}</a></li>`
+              });
+              usernamediv.innerHTML = `<img style="background-color: white; width: 50px; height: 50px; border: black 2px solid;" src="${CocoUrl}/users/${username}/pfp"> ${username}`;
+              userDetailsHeader.innerHTML = `
+				<div style="display: grid; grid-template-columns: 1fr 1fr;">
+					<h3>Followers (${user.followers.length})</h3>		<h3>Following (${user.following.length})</h3>
+					<ul>${followers}</ul>								<ul>${following}</ul>
+				</div>
+				<div>${user.user.description}</div>
+			  `;
+            }
+          });
+        </script>
+
       </div>
 
       <footer class="box-product">
         <div id="footer-content">
-          <p>xPaint.Cocoink.ink © 2025 Coco Ink Software. All rights reserved.</p>
+          <p>Paint.Cocoink.ink © 2025 Coco Ink Software. All rights reserved.</p>
         </div>
         <h4>
           Go to CocoInk: <a href="//www.cocoink.ink/">www.CocoInk.Ink</a>.
@@ -205,6 +269,36 @@
       <script src="SubdomainForeignConnection.js"></script>
       <script src="xPaintConnection.js"></script>
       <script src="Subdomain.js"></script>
+      <script>
+        async function fetchJsonData(url) {
+          try {
+            // Make the request
+            const response = await fetch(url, {
+              method: 'GET',
+              headers: {
+                'Accept': 'application/json'
+              }
+            });
+
+            // Check if response is OK (status 200–299)
+            if (!response.ok) {
+              //throw new Error(`HTTP error! Status: ${response.status}`);
+              return null;
+            }
+
+            // Parse JSON
+            const data = await response.json();
+
+            // Display the data
+            console.log(JSON.stringify(data, null, 2));
+            return data;
+          } catch (error) {
+            // Handle network or parsing errors
+            console.log(`Error: ${error.message}`);
+            console.error('Fetch error:', error);
+          }
+        }
+      </script>
 </body>
 
 </html>

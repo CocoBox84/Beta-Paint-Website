@@ -6,7 +6,7 @@
 
 // In dev mode, make sure to use port 5501 for xPaint frontend.
 
-const CocoUrl = (document.location.host == "xpaint.cocoink.ink") ? `https://www.cocoink.ink` : "http://127.0.0.1:5500";
+const CocoUrl = (document.location.host == "paint.cocoink.ink") ? `https://www.cocoink.ink` : "http://127.0.0.1:5500";
 console.log(document.location.host);
 
 class SubdomainForeignConnection {
