@@ -1,0 +1,242 @@
+/* Elements */
+
+::-webkit-scrollbar {
+    scroll-snap-type: proximity;
+}
+
+
+/* Classes */
+
+.content-only-a {
+    display: contents;
+}
+
+.video-box {
+    padding: 12px;
+    background-color: white;
+    border-radius: 30px;
+}
+
+.video-player {
+    border-radius: 30px;
+    height: 40.cap;
+}
+
+.Welcome-text {
+    color: rgb(80, 80, 80);
+    font-size: 40px;
+    display: inline;
+    float: right;
+}
+
+.cool-video-player {
+    width: 750px;
+    height: 500px;
+}
+
+object {
+    display: block;
+}
+
+/*
+.big-box {
+    background-color: white;
+    border-radius: 30px;
+    padding: 12px;
+    margin: 12px;
+    height: 750px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.418);
+    overflow-y: auto;
+}
+*/
+
+.big-box-header {
+    /*background-color: aqua;*/
+    margin-bottom: 12px;
+    /* width: 1406.26px; */
+    width: 100%;
+    height: 136.13px;
+    margin-right: 100px;
+}
+
+.error {
+    background-color: white;
+    border-radius: 30px;
+    /*margin: 0px;
+    padding: 0px;*/
+    overflow-y: auto;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.418);
+    display: flex;
+    justify-content: center;
+    place-content: center;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999999;
+}
+
+.error-container-hide {
+    display: none;
+}
+
+.error-container-show {
+    display: block;
+    background-color: gray;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999998;
+    justify-content: center;
+    place-content: center;
+    position: fixed;
+}
+
+.inner-big-box-object {
+    border: solid black 2px;
+    width: 750px;
+    height: 500px;
+    border: solid black 2px;
+    float: left;
+}
+
+.cool-stuff {
+    /*background-color: red;*/
+}
+
+.cool-text {
+    color: rgb(80, 80, 80);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    resize: none;
+    overflow-y: auto;
+    text-decoration: dotted;
+    background-color: lightgray;
+    border-radius: 12px;
+    padding: 12px 32px;
+}
+
+.cool-image {
+    max-width: 100px;
+    max-height: 100px;
+    margin-top: 40px;
+}
+
+.cool-description {
+    color: rgb(22, 22, 22);
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgb(244, 244, 244);
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    height: 41.77px;
+	padding-left: 5px;
+    padding-top: 10px;
+    font-size: large;
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+
+.introduction-box {
+    background-color: lightblue;
+    padding: 12px;
+    margin: 12px;
+    border-radius: 12px;
+}
+
+.info-box {
+    background-color: white;
+    border: rgb(202, 202, 202) 2px solid;
+	margin-bottom: 0px;
+	
+}
+
+.bold-white {
+    color: white;
+    font-weight: bold;
+}
+
+.bold-white-inline {
+    color: white;
+    font-weight: bold;
+    display: contents;
+}
+
+.has-teapot {
+    display: block;
+    position: fixed;
+}
+
+.info-box-in-grid {
+    width: 100%;
+    height: 100%;
+}
+
+/* Ids */
+
+#intro {
+    height: auto;
+}
+
+.intro {
+    height: auto;
+}
+
+#Surprise {
+    padding: 15px !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 500px;
+}
+
+.project-grid {
+    display: grid;
+    border: 3px rgb(70, 70, 70) solid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+	background-color: rgb(240, 240, 240);
+	margin: 6px;
+}
+
+.project-grid-item {
+    gap: 7px;
+    margin: 8px;
+    border: 2px outset aliceblue;
+	cursor: pointer;
+    padding: 5px;
+}
+
+.project-grid-item:hover {
+    background-color: rgb(214, 214, 214);
+    color: rgb(71, 148, 158);
+}
+
+.project-grid-item:active {
+	background-color: rgb(200, 200, 214);
+	border-style: inset;
+}
+
+.project-grid-item img {
+    width: 257px !important;
+    height: 28px !important;
+    border: gainsboro 1px solid;
+    display: block;
+}
+
+.project-detail {
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 278px;
+    display: block;
+    line-break: anywhere;
+    word-break: normal;
+}
+
+.project-title {
+    text-shadow: rgba(0, 0, 0, 0.281) 2px 2px 12px;
+	margin: 0px;
+	padding: 0px;
+}
