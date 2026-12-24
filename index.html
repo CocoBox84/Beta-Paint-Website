@@ -4,7 +4,7 @@
   <head>
     <title>Paint.CocoInk.ink</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/x-icon" href="/xPaint.ico">
+    <link rel="icon" type="image/x-icon" href="/painticon.ico">
     <link href="CSS/homepage.css" rel="stylesheet">
     <link href="CSS/header.css" rel="stylesheet">
     <link href="https://vjs.zencdn.net/8.16.1/video-js.css" rel="stylesheet" />
@@ -176,22 +176,11 @@
       </div>
       <div id="welcome">
 
-        <div class="Announcement" style="max-height: 300px !important; overflow: hidden !important; margin-top: 0px !important;">
-          <h2>xPaint.CocoInk.Ink -> Paint.CocoInk.Ink</h2>
-          <p>
-            The xPaint website has been moved to the new Paint website!
-          </p>
-          <h2><img src="//xpaint.cocoink.ink/xPaint Logo.png">
-            <p style="display: inline-block; position: absolute;">&rarr;</p> <img style="margin-left: 35px;" src="//paint.cocoink.ink/Paint Logo.jpg">
-          </h2>
-          <p>The website was moved on 12/5/2026, 3:21 AM.</p>
-        </div>
-
         <div id="main-nav-box" class="navigation-box">
         </div>
 
         <div class="user-box-head">
-          <img height="50px" src="xPaint Logo.png">
+          <img height="50px" src="Paint Logo.jpg">
           <p style="color: black; float: right;">Welcome to the Coco xPaint Website! <a href="//www.cocoink.ink/">Go to the Coco website.</a></p>
         </div>
 
@@ -248,17 +237,15 @@
               </ul>
               <a href="/download.html">
                 <button width="184px" style="align-content: center; justify-content: end;">
-                  <p style="float: left;">Download xPaint!</p>
-                  <img style="float: right;" height="40px" src="/Install xPaint.ico">
+                  <p style="float: left;">Download Paint Beta!</p>
+                  <img style="float: right;" height="40px" src="/Paint Icon-8.png">
                 </button>
               </a>
-
-              <h5 style="margin-top: 3px;">Icon made by my cousin</h5>
 
               <div class="box-product">
 
                 <h3>Create New Project</h3>
-
+                <p>Upload project source or build</p>
                 <form id="project-upload-form">
 
                   <p>
@@ -269,12 +256,20 @@
                     <textarea id="project-description" placeholder="Project description" rows="5" style="width:100%;"></textarea>
                   </p>
 
+                  <p>Upload a .p file</p>
+
                   <p>
                     <input id="project-file" type="file" accept=".xpaint" required>
                   </p>
 
                   <button type="submit" class="special-button">
-                    Upload Project
+                    Upload Project Source
+                  </button>
+                  <br>
+                  or
+
+                  <button type="submit">
+                    Upload Project Build
                   </button>
 
                 </form>

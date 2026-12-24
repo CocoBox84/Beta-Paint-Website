@@ -10,7 +10,8 @@ class XPaintConnection extends SubdomainForeignConnection {
 	async createNewProject(
 		title,
 		description,
-		file
+		file,
+		isBuild = false
 	) {
 		const form = new FormData();
 
@@ -25,8 +26,10 @@ class XPaintConnection extends SubdomainForeignConnection {
 			file
 		);
 
+		url = this.base + (isBuild) ? `/api/projects/new/upload/paintfile/` : `/api/projects/new/`;
+
 		const response = await fetch(
-			`${this.base}/api/projects/new/upload/paintfile/`,
+			url,
 			{
 				method: "POST",
 				credentials: "include",
