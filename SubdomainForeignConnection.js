@@ -74,6 +74,12 @@ class SubdomainForeignConnection {
         }
     }
 
+    async downloadFile(path) {
+        const url = `${this.base}${path}`;
+        const res = await fetch(url, {credentials: "include"});
+        return res.blob();
+    }
+
     // Check if user is logged in
     async requireLogin() {
         const result = await this.get("/api/whoami");
